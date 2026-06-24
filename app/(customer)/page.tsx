@@ -1,8 +1,8 @@
-﻿export const dynamic = 'force-dynamic'
+export const dynamic = 'force-dynamic'
 
 import Image from "next/image";
 import Link from "next/link";
-import { Clock, MapPin, Phone, Sparkles, Truck } from "lucide-react";
+import { Clock, MapPin, Phone, Leaf, Zap, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/products/product-card";
 import { prisma } from "@/lib/prisma";
@@ -19,59 +19,77 @@ export default async function HomePage() {
     }),
   ]);
 
-  const features = [
-    {
-      icon: Truck,
-      title: "Snelle afhaling",
-      description: "Bestel vooraf en haal je friet binnen enkele minuten warm en vers op.",
-    },
-    {
-      icon: Sparkles,
-      title: "Verse ingrediënten",
-      description: "Lokaal geteelde aardappelen, de hele dag vers gebakken.",
-    },
-    {
-      icon: MapPin,
-      title: "Lokale Belgische frituur",
-      description: "Authentieke frituurervaring in je buurt.",
-    },
+  const perks = [
+    { icon: Zap, title: "Snel klaar", description: "Bestel vooraf en pik je lunch op zonder wachten." },
+    { icon: Leaf, title: "Dagvers", description: "Elke ochtend vers belegd met kwaliteitsproducten." },
+    { icon: Sun, title: "Voor elk moment", description: "Ontbijt, lunch of een snelle hap tussendoor." },
   ];
 
   return (
     <>
-      <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden">
-        <Image
-          src={FOOD_IMAGES.hero}
-          alt="Belgische friet"
-          fill
-          priority
-          className="object-cover"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-verdec-black/90 via-verdec-black/70 to-verdec-black/50" />
-        <div className="container relative z-10 mx-auto px-4 py-20 text-center text-white md:text-left">
-          <p className="mb-2 text-sm font-medium uppercase tracking-widest text-verdec-yellow">
-            {settings.restaurantName}
-          </p>
-          <h1 className="max-w-2xl text-4xl font-bold leading-tight md:text-6xl">
-            {settings.tagline}
-          </h1>
-          <p className="mt-4 max-w-lg text-lg text-gray-300">
-            Verse broodjes op maat, snel klaar voor afhaling.
-          </p>
-          <Link href="/menu" className="mt-8 inline-block">
-            <Button size="lg" className="text-base">
-              Nu bestellen
-            </Button>
-          </Link>
+      {/* Hero — licht & luchtig, tekst links, beeld rechts in ronde vorm */}
+      <section className="bg-background">
+        <div className="container mx-auto grid items-center gap-10 px-4 py-14 md:grid-cols-2 md:py-20">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-1.5 text-sm font-semibold text-verdec-yellow">
+              <Leaf className="h-4 w-4" />
+              {settings.restaurantName}
+            </span>
+            <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-tight md:text-6xl">
+              {settings.tagline}
+            </h1>
+            <p className="mt-5 max-w-md text-lg text-muted-foreground">
+              Verse broodjes, salades en dranken — online besteld en in een
+              handomdraai klaar om af te halen.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/menu">
+                <Button size="lg" className="rounded-full px-8 text-base font-semibold">
+                  Bestel je lunch
+                </Button>
+              </Link>
+              <Link href="/menu">
+                <Button size="lg" variant="outline" className="rounded-full px-8 text-base font-semibold">
+                  Bekijk het menu
+                </Button>
+              </Link>
+            </div>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl md:aspect-square">
+            <Image
+              src={FOOD_IMAGES.hero}
+              alt="Verse broodjes"
+              fill
+              priority
+              className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Perks — vrolijke ronde blobs */}
+      <section className="container mx-auto px-4 pb-6">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {perks.map((perk) => (
+            <div key={perk.title} className="flex items-center gap-4 rounded-3xl bg-secondary/60 p-5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-verdec-yellow text-white">
+                <perk.icon className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-display font-bold">{perk.title}</h3>
+                <p className="text-sm text-muted-foreground">{perk.description}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       {popularProducts.length > 0 && (
         <section className="container mx-auto px-4 py-16">
           <div className="mb-8 text-center">
-            <h2 className="text-3xl font-bold">Populaire items</h2>
-            <p className="mt-2 text-muted-foreground">Klantfavorieten</p>
+            <h2 className="font-display text-3xl font-extrabold md:text-4xl">Vers vandaag</h2>
+            <p className="mt-2 text-muted-foreground">De populairste broodjes van het moment</p>
           </div>
           <div className="grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
             {popularProducts.map((product) => (
@@ -80,7 +98,7 @@ export default async function HomePage() {
           </div>
           <div className="mt-8 text-center">
             <Link href="/menu">
-              <Button variant="outline" size="lg">
+              <Button variant="outline" size="lg" className="rounded-full font-semibold">
                 Volledig menu bekijken
               </Button>
             </Link>
@@ -88,44 +106,22 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="hidden bg-muted/50 py-16 md:block">
-        <div className="container mx-auto px-4">
-          <h2 className="mb-10 text-center text-3xl font-bold">Waarom bij ons</h2>
-          <div className="grid gap-8 md:grid-cols-3">
-            {features.map((feature) => (
-              <div
-                key={feature.title}
-                className="rounded-xl border bg-card p-6 text-center transition-shadow hover:shadow-md"
-              >
-                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-verdec-yellow/20">
-                  <feature.icon className="h-7 w-7 text-verdec-yellow" />
-                </div>
-                <h3 className="text-lg font-semibold">{feature.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{feature.description}</p>
+      {/* Contact — ronde info-kaarten */}
+      <section className="container mx-auto px-4 pb-20">
+        <div className="grid gap-4 rounded-[2rem] bg-secondary/50 p-6 sm:grid-cols-3 md:p-10">
+          {[
+            { icon: MapPin, title: "Adres", value: settings.address },
+            { icon: Phone, title: "Telefoon", value: settings.phone },
+            { icon: Clock, title: "Openingsuren", value: settings.openingHours },
+          ].map((item) => (
+            <div key={item.title} className="flex flex-col items-center gap-2 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-verdec-yellow/15">
+                <item.icon className="h-6 w-6 text-verdec-yellow" />
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="container mx-auto hidden px-4 py-16 md:block">
-        <h2 className="mb-8 text-center text-3xl font-bold">Contact</h2>
-        <div className="mx-auto grid max-w-2xl gap-6 md:grid-cols-3">
-          <div className="flex flex-col items-center rounded-xl border p-6 text-center">
-            <MapPin className="mb-3 h-8 w-8 text-verdec-yellow" />
-            <h3 className="font-semibold">Adres</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{settings.address}</p>
-          </div>
-          <div className="flex flex-col items-center rounded-xl border p-6 text-center">
-            <Phone className="mb-3 h-8 w-8 text-verdec-yellow" />
-            <h3 className="font-semibold">Telefoon</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{settings.phone}</p>
-          </div>
-          <div className="flex flex-col items-center rounded-xl border p-6 text-center">
-            <Clock className="mb-3 h-8 w-8 text-verdec-yellow" />
-            <h3 className="font-semibold">Openingsuren</h3>
-            <p className="mt-1 text-sm text-muted-foreground">{settings.openingHours}</p>
-          </div>
+              <h3 className="font-display font-bold">{item.title}</h3>
+              <p className="text-sm text-muted-foreground">{item.value}</p>
+            </div>
+          ))}
         </div>
       </section>
     </>

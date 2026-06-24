@@ -39,15 +39,13 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // TODO: pas merkkleur aan voor de klant.
-        // yellow = primaire accentkleur (knop, badge, hover)
-        // black  = donkere achtergrond (hero, header)
-        // dark   = secundaire donkere tint
+        // Broodjesbar-identiteit: vers groen accent op diep bladgroen.
         verdec: {
-          yellow: "#F5C518", // TODO → bv. "#C41E3A" voor rood of "#2E7D32" voor groen
-          black:  "#0A0A0A",
-          dark:   "#1A1A1A",
+          yellow: "#3F9D4A", // accent (vers groen)
+          black:  "#16241A", // diep bladgroen
+          dark:   "#1F3324",
         },
+        bread: "#E0A23D", // secundair broodbruin accent
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -55,7 +53,8 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
       },
     },
   },

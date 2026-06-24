@@ -4,26 +4,29 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 4%;
+    --font-sans: "Inter", system-ui, sans-serif;
+    --font-display: "Poppins", system-ui, sans-serif;
+    /* Broodjesbar: helder & fris, groen primair, heel ronde hoeken */
+    --background: 90 30% 98%;
+    --foreground: 140 25% 12%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 4%;
+    --card-foreground: 140 25% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 4%;
-    --primary: 350 73% 44%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
-    --accent: 350 73% 95%;
-    --accent-foreground: 0 0% 9%;
+    --popover-foreground: 140 25% 12%;
+    --primary: 126 43% 43%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 96 30% 93%;
+    --secondary-foreground: 140 25% 14%;
+    --muted: 96 24% 92%;
+    --muted-foreground: 140 10% 40%;
+    --accent: 126 38% 92%;
+    --accent-foreground: 140 25% 14%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 350 73% 44%;
-    --radius: 0.75rem;
+    --border: 100 18% 86%;
+    --input: 100 18% 86%;
+    --ring: 126 43% 43%;
+    --radius: 1.25rem;
   }
 
   .dark {
